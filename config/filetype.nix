@@ -1,8 +1,11 @@
 _: {
   filetype = {
     extension = {
-      pidl = "pidl";
+      bean = "beancount";
+      beancount = "beancount";
+      idl = "pidl";
       kafel = "kafel";
+      pidl = "pidl";
     };
   };
 }

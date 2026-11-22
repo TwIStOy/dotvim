@@ -49,15 +49,30 @@ in {
     nixGrammars = true;
     grammarPackages = with config.plugins.treesitter.package.builtGrammars;
       [
+        # systems
         cpp
-        lua
-        markdown
-        markdown_inline
         rust
-        nix
-        typescript
         dart
         go
+        java
+        c_sharp
+        # config / scripting
+        nix
+        lua
+        python
+        bash
+        # markup
+        markdown
+        markdown_inline
+        html
+        css
+        # web / data
+        typescript
+        tsx
+        javascript
+        json
+        yaml
+        toml
       ]
       ++ [
         pidl-grammar

@@ -25,6 +25,19 @@
       hash = "sha256-MDdrQTw6fWIPYFK7lnYMgIF8Nmz/1pzzWOfzxY8nGQI=";
     };
   };
+  # orgmode (main) parses emphasis from the grammar and refuses anything below
+  # tree-sitter-org 2.1.0; nixpkgs still pins 2.0.4. Drop this once the
+  # nixpkgs nvim-treesitter parsers hit 2.1.0.
+  org-grammar = pkgs.tree-sitter.buildGrammar {
+    language = "org";
+    version = "2.1.0";
+    src = pkgs.fetchFromGitHub {
+      owner = "nvim-orgmode";
+      repo = "tree-sitter-org";
+      rev = "500fef8b0793cb533484dd51e61abce4856b30fb";
+      hash = "sha256-z2LluSUT4A3tq4VLQ/a/cjHLsD6pur+sgkGwwu/Yfnk=";
+    };
+  };
 in {
   extraFiles = {
     "queries/cpp/textobjects.scm".source = queries + "/cpp/textobjects.scm";
@@ -77,6 +90,7 @@ in {
       ++ [
         pidl-grammar
         kafel-grammar
+        org-grammar
       ];
   };
 }

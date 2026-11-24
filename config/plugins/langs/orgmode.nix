@@ -1,4 +1,22 @@
 {pkgs, ...}: let
+  # 0.7.5 (what nixpkgs ships) mishandles the global insert-mode <CR>
+  # fallback: it nvim_eval's the expr rhs (blink.pairs returns `<C-]><CR>`)
+  # and aborts with `E15: Invalid expression`, so Enter inserts nothing in
+  # org buffers. f32a06d ("fix(mappings): Handle <CR> fallback") only exists
+  # on main, so build from git until nixpkgs catches up. main also needs
+  # tree-sitter-org >= 2.1.0, which nixpkgs pins at 2.0.4 — the grammar is
+  # supplied in config/plugins/treesitter/nvim-treesitter.nix.
+  orgmode = pkgs.vimUtils.buildVimPlugin {
+    pname = "orgmode";
+    version = "0.7.5-unstable-2026-11-23";
+    doCheck = false;
+    src = pkgs.fetchFromGitHub {
+      owner = "nvim-orgmode";
+      repo = "orgmode";
+      rev = "0a4344a2e9fe8bf39543eecf7e8dfacea9867d9d";
+      hash = "sha256-KeFE2/txpQ3MAlyy7uwl7pvfFYt0RCHgH8AleiYsuYY=";
+    };
+  };
   org-super-agenda = pkgs.vimUtils.buildVimPlugin {
     pname = "org-super-agenda.nvim";
     version = "2.2.0";
@@ -35,6 +53,7 @@ in {
 
   plugins.orgmode = {
     enable = true;
+    package = orgmode;
     settings = {
       org_startup_folded = "showeverything";
       org_agenda_files = "~/org/**/*";
